@@ -1,5 +1,3 @@
-# Deploying publish
-
 Runs publish, RabbitMQ and ssg-worker with Docker Compose on one host, behind a reverse proxy on
 that host that terminates TLS.
 
