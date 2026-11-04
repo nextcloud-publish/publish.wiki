@@ -43,12 +43,12 @@ was stopped during the build.
 publish, besides Symfony's own lines. Every line carries `hostname`, the container id, and `uid`,
 a random id per request:
 
-| Level    | Message                   | Context                                           | Answer |
-| -------- | ------------------------- | ------------------------------------------------- | ------ |
-| `info`   | `Build enqueued`          | `build_id`, `static_site_id`, `slug`              | `202`  |
-| `notice` | `Build request rejected`  | `reason`                                          | `400`  |
-| `notice` | `Rejected API token`      | `ip`                                              | `401`  |
-| `error`  | `Could not enqueue build` | `build_id`, `static_site_id`, `slug`, `exception` | `503`  |
+| Level     | Message                   | Context                                           | Answer |
+| --------- | ------------------------- | ------------------------------------------------- | ------ |
+| `info`    | `Build enqueued`          | `build_id`, `static_site_id`, `slug`              | `202`  |
+| `warning` | `Build request rejected`  | `reason`                                          | `400`  |
+| `warning` | `Rejected API token`      | `ip`                                              | `401`  |
+| `error`   | `Could not enqueue build` | `build_id`, `static_site_id`, `slug`, `exception` | `503`  |
 
 A request without a token, and the request body, are not logged.
 
