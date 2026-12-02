@@ -87,8 +87,7 @@ timeout 30 s, connect timeout 5 s, sent synchronously during the user request (o
 }
 ```
 
-Used for new websites and for websites that were never published. On `409` (unless
-`"slug already taken"`) a `PATCH` is sent instead.
+Used for new websites. On `409` (unless `"slug already taken"`) a `PATCH` is sent instead.
 
 #### `PATCH /static-sites/{static_site_id}` – update
 
