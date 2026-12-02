@@ -10,6 +10,18 @@ Turns any selection of pages inside Collectives into a **standalone static websi
 1. [User Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/user_manual/collectives/publish_as_static_website.rst)
 2. [Admin Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/admin_manual/collectives/index.rst#publishing-collectives-as-websites)
 
+## Nextcloud
+is an open-source software you host yourself for files and collaboration, often described as **a self-hosted alternative to Google Workspace or Microsoft 365**. It handles file sync and sharing, calendar, contacts, mail, chat and video calls (Talk), and editing documents together.
+
+## [Nextcloud Collectives](https://github.com/nextcloud/collectives)
+is a **Nextcloud app for shared team knowledge**, like a wiki. The pages are stored as ordinary Markdown files in Nextcloud. Until now, the only way to show a collective to externals was a public share link, optionally with a password. That link opens the shared folder or page inside the Nextcloud Collectives interface.
+
+## [Publish Feature (PR)](https://github.com/nextcloud/collectives/pull/2754)
+Turns any selection of pages inside Collectives into a **standalone static website**.
+
+1. [User Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/user_manual/collectives/publish_as_static_website.rst)
+2. [Admin Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/admin_manual/collectives/index.rst#publishing-collectives-as-websites)
+
 ## Collectives ↔ Publish Service Interface
 
 Interface between the Nextcloud Collectives app and the external publish service, which builds
@@ -21,6 +33,7 @@ Collectives, and the related internal handling. The frontend API is documented i
 ### 1. Overview
 
 ```mermaid
+%%{init: {"sequence": {"useMaxWidth": false, "actorMargin": 30, "width": 100, "messageMargin": 20}, "themeVariables": {"fontSize": "12px"}}}%%
 sequenceDiagram
     participant C as Collectives
     participant P as Publish service
@@ -62,7 +75,6 @@ App config `collectives`, set by admins:
 |------------------------------------------|----------------------------------------------------|
 | Collectives → publish service            | `Authorization: Bearer <token>`                    |
 | Publish service → Collectives (download, callback) | None, authorized by the URL (`static_site_id` + `build_id`) |
-| Health check                             | Nextcloud admin session                            |
 
 A download or callback URL is only valid for the current build of a website.
 
@@ -213,9 +225,3 @@ job `DeleteOrphanedStaticSites` retries every 6 hours.
 #### Logging
 
 `staticSiteId`, `buildId` and service error messages are written to the Nextcloud log.
-
-
-
-
-
-
