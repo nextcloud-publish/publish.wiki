@@ -1,4 +1,4 @@
-# What is
+# Publish Feature inside Nextcloud Collectives
 
 ## Nextcloud 
 is an open-source software you host yourself for files and collaboration, often described as **a self-hosted alternative to Google Workspace or Microsoft 365**. It handles file sync and sharing, calendar, contacts, mail, chat and video calls (Talk), and editing documents together.
