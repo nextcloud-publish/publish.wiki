@@ -10,7 +10,7 @@ is a **Nextcloud app for shared team knowledge**, like a wiki. The pages are sto
 Turns any selection of pages inside Collectives into a **standalone static website**.
 
 1. [User Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/user_manual/collectives/publish_as_static_website.rst)
-2. [Admin Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/admin_manual/collectives/index.rst)
+2. [Admin Manual](https://github.com/nextcloud/documentation/blob/feature/collectives-publish/admin_manual/collectives/index.rst#publishing-collectives-as-websites)
 
 
 
