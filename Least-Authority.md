@@ -73,3 +73,7 @@ As described above we serve the static HTML via a webserver from the same host t
 Which attack paths are left here?
 
 And probably the bigger problem: We were planning to develop the feature so that pages will be build within the nextcloud runtime environment and also be served there - hence under the (sub)domain of the nextcloud instance. Which attack paths do open up here and which defense measures do we have (if any).
+
+
+## Auth
+What is common/ good practise
