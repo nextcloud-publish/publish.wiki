@@ -8,6 +8,8 @@ For that we've developed two external services (symfony) and a library (vanilla 
 ### How it works
 The following step-by-step formula describes the process of generating a new static website from collective contents. You may find it useful to consult this flowchart during reading:
 
+<img width="1000" height="1568" alt="Publishing a collective (story + infrastructure)@1x" src="https://github.com/user-attachments/assets/2dd586d4-e370-4bfb-a9a0-d8aba0e184e0" />
+
 <enter demo-day graphic here>
 
 **1. Content generation**: This step happens inside Nextcloud Collectives. One or more people create a collective and add / edit / delete markdown pages and subpages. Over time a tree of markdown formated content is being produced.
