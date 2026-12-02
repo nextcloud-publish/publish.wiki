@@ -5,6 +5,7 @@
 Publish builds static websites from Nextcloud Collectives. Nextcloud sends a build request to the
 publish API; publish-worker downloads the collective's content, renders the site into `sites/` and
 reports the result back to Nextcloud.
+[[Overview - Publish Feature in Nextcloud Collectives](https://github.com/nextcloud-publish/publish/wiki/Publish-Website-Feature-in-Nextcloud-Collectives)]
 
 ## Technology
 
