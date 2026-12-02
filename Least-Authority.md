@@ -12,8 +12,11 @@ The following step-by-step formula describes the process of generating a new sta
 
 <enter demo-day graphic here>
 
-**1. Content generation**: This step happens inside Nextcloud Collectives. One or more people create a collective and add / edit / delete markdown pages and subpages. Over time a tree of markdown formated content is being produced.
-**2. SSG initialisation**: At some point people having access to a collective decide to publish the current state as a static website. They click the "Publish Website" button from the menu and enter some basic data necessary for the release
+##### 1. Content generation
+This step happens inside Nextcloud Collectives. One or more people create a collective and add / edit / delete markdown pages and subpages. Over time a tree of markdown formated content is being produced.
+
+##### 2. SSG initialisation
+At some point people having access to a collective decide to publish the current state as a static website. They click the "Publish Website" button from the menu and enter some basic data necessary for the release
 
 * The selection of pages to be rendered and published
 * The page's title
@@ -21,13 +24,16 @@ The following step-by-step formula describes the process of generating a new sta
 
 After submission a job is being enqueued inside Nextcloud which is responsible for gathering and wrapping the selected content into a tar.gz archive which is made available for download via a dedicated URL.
 
-**3. SSG process**: In its current implementation the rendering of the markdown is being performed inside an external environment. Also serving the static HTML is being done there. The API service takes the initial building request, validates the input payload and if successful places a job into the job queue (currently rabbitmq used as message broker - will likely be replaced with postgresql). Also a database record is created which is used to keep track of the build status (pending || failed || published) as well as the static site id and some meta data (title, slug, etc.).
+##### 3. SSG process
+In its current implementation the rendering of the markdown is being performed inside an external environment. Also serving the static HTML is being done there. The API service takes the initial building request, validates the input payload and if successful places a job into the job queue (currently rabbitmq used as message broker - will likely be replaced with postgresql). Also a database record is created which is used to keep track of the build status (pending || failed || published) as well as the static site id and some meta data (title, slug, etc.).
 
 An instance of publish-worker picks up the message from the queue and processes the markdown making use of a custom static site generation library based on league/commonmark. During this phase a lot is happening
 
 * preprocessing: the worker downloads the archive and unpacks it with `tar`, then rejects it if it has no `.md` file. `ssg-library` scans the folders into a page tree (ignoring symlinks and dotfiles), copies only allow-listed attachment types, cleans the Markdown (BOM, NUL bytes, line endings, invalid UTF-8) and converts Nextcloud's callout and multiline-table syntax to HTML.
 * rendering: league/commonmark turns each page into HTML with server-side code highlighting, and HTMLPurifier then strips anything unsafe (scripts, external or root-relative embeds) since raw HTML is allowed in the Markdown. JavaScript from authors never reaches the output: `<script>` tags, event-handler attributes (`onclick=…`) and `javascript:` links are removed by HTMLPurifier, and attachments that run as script in a browser (`.js`, `.html`, `.svg`) are not copied. The only JS on a published page is the library's own `theme.js` and `nav.js` (light/dark toggle, mobile menu). The library wraps each page in a theme layout (`wiki` or `topnav`) with navigation and writes it as `<slug>/index.html`.
-**4. HTML delivery**: Everything is placed into a single folder that is bind-mounted from the host system into the worker and served by nginx at `<publish base URL>/<slug>/`. All status notification returned to Nextcloud collectives is being done by publish-worker service which has access to the internet and is also ablet to perform database operations.
+
+##### 4. HTML delivery
+Everything is placed into a single folder that is bind-mounted from the host system into the worker and served by nginx at `<publish base URL>/<slug>/`. All status notification returned to Nextcloud collectives is being done by publish-worker service which has access to the internet and is also ablet to perform database operations.
 
 ### Project Structure
 The project is being resembled by several repos containing code and documentation for each of the services / components described above
