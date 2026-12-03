@@ -84,6 +84,7 @@ Probably the bigger problem: we are considering letting pages additionally be bu
 Two questions decide what this setup looks like and which defences are available:
 
 a) Does the SSG process run inside the Nextcloud environment, or externally in our publish service with the rendered HTML pushed back to Nextcloud? Pushing back keeps the build isolated, but Nextcloud then receives HTML it has to treat as untrusted, and we'd also might wanna have additional means of authenticating against the Nextcloud.
+
 b) Does the Nextcloud administrator control the webserver configuration (own server or VM), or is it a managed instance without server access (e.g. Hetzner droplet)? Without that access only Nextcloud itself can send security headers, so the pages would have to be served through Nextcloud rather than as static files.
 
 We want to discuss with you the most likely attack paths that open up here and which defences are worth it.
