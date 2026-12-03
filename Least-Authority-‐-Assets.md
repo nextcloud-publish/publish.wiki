@@ -1,8 +1,8 @@
-## Main Assets
+## Main
 
 | Asset | Type | Where it lives | Who holds it | Gives whoever has it |
 | --- | --- | --- | --- | --- |
-| `PUBLISH_API_TOKEN` | Secret | `.env`, publish's environment, Nextcloud's config | publish, Nextcloud | Create, update and delete any site; make publish-worker download from any http(s) URL, private addresses included, and PATCH any public one |
+| `PUBLISH_API_TOKEN` | Secret | `.env`, publish's environment, the config of every connected Nextcloud server | publish, every connected Nextcloud server | Create, update and delete any site; make publish-worker download from any http(s) URL, private addresses included, and PATCH any public one |
 | `content_download_url` | Secret | the request, the queued `BuildJob`, publish-worker's log (`Build started`) | Nextcloud, publish, publish-worker | Download the collective's pages before they are published |
 | `callback_status_url` | Secret | the request, the queued `BuildJob` | Nextcloud, publish, publish-worker | Report any status for the site to Nextcloud |
 | Nextcloud session token | Secret | the browser of a Nextcloud user who visits a published site | the visitor's browser | Act as that user in Nextcloud |
@@ -10,8 +10,12 @@
 | Logs | Data | `logs/publish/`, `logs/publish-worker/`, Sentry | publish, publish-worker, Sentry | Read access: ids, slugs, client IPs and `content_download_url` |
 | `static_site` table | Data | Postgres | publish, publish-worker | Write access: change which site holds which slug, and the state of its last operation |
 | Collective content | Data | in transit from Nextcloud; `builds/<build_id>/` while a build runs, removed after it | Nextcloud, publish-worker | Read access: the collective's pages before they are published |
+| The publish host | System | the server that runs the publish stack | the admin of the publish host | Everything on it: `.env`, `sites/`, the logs and every container |
+| The domain that serves `/sites/` | System | DNS, the host proxy | the admin of the publish host | Its reputation: a phishing or malware site under it can get the domain blocklisted, for every site on it |
+| The Nextcloud servers | System | the Nextcloud hosts | their admins | publish-worker sends each a request per download and callback; they are where content and status come from |
+| Publish service availability | System | publish, RabbitMQ, publish-worker | – | A full queue or a worker that hangs delays every site's build |
 
-## Other Assets
+## Other
 
 | Asset | Type | Where it lives | Who holds it | Gives whoever has it |
 | --- | --- | --- | --- | --- |
@@ -28,12 +32,3 @@ publish is the only check
 ([StaticSiteController](https://github.com/nextcloud-publish/publish/blob/main/src/Controller/StaticSiteController.php)),
 so write access to `q.builds` is write access to the paths publish-worker writes and deletes.
 
-## Systems
-
-| Asset | Protect |
-| --- | --- |
-| publish-worker containers | They run `tar` and the renderer on content from users; they can write `sites/` and reach the database and the broker |
-| The host | It holds `.env`, `sites/` and the logs, and runs every container |
-| The domain that serves `/sites/` | Its reputation: published pages are public and carry users' content |
-| The Nextcloud server | publish-worker sends it a request per download and callback |
-| Availability | A queue that is full or a worker that hangs delays every site's build |
