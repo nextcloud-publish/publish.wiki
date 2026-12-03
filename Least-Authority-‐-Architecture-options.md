@@ -99,6 +99,13 @@ needs FUSE.
 
 ## Authentication
 
+The same in both options and in today's implementation:
+
+| From | To | How |
+| --- | --- | --- |
+| Nextcloud | publish API | Bearer token, `PUBLISH_API_TOKEN`. One publish instance serves several Nextcloud servers, and all of them send the same token, so each can create, update and delete the sites of the others |
+| publish-worker | Nextcloud | No credentials. `content_download_url` and `callback_status_url` contain the `static_site_id` and the `build_id`, which Nextcloud and publish share; knowing the URL is the access |
+| Visitors | `/sites/<scope>/<slug>/` | Feature idea: `<scope>` can be a random id like a password, set per site; knowing the URL is the access, as for the two URLs above |
 
 ## Compared
 
@@ -109,4 +116,4 @@ needs FUSE.
 | Writes `sites/` | build worker | build worker | result worker |
 | A compromised build worker can | change any entry, read and write the queue, write and delete every site | change any entry, put any job on `q.builds`, write and delete every site | put messages on the queues it can write, change its own build |
 
-In all three, a compromised build worker can reach whatever its network allows.
+In both options and today, a compromised build worker can reach whatever its network allows.
