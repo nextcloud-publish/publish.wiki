@@ -97,6 +97,9 @@ needs FUSE.
   expire, so the expiry must cover a retry, and they must stay out of the logs.
 - Two more components to run, and a second queue between a build and its status.
 
+## Authentication
+
+
 ## Compared
 
 | | Simple | Today | Isolated |
