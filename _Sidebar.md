@@ -5,3 +5,4 @@
 - [Develop publish](https://github.com/nextcloud-publish/publish/wiki/Develop-publish)
 - [Develop publish with nextcloud-docker-dev](https://github.com/nextcloud-publish/publish/wiki/Develop-publish-with-nextcloud-docker-dev)
 - [API reference](https://nextcloud-publish.github.io/publish/)
+  - foo
