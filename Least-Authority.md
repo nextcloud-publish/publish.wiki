@@ -2,6 +2,7 @@
 
 * [Introduction](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Nextcloud-Collectives---Publish-in-a-Nutshell)
 * [Architecture - Isolation vs Simplicity](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options)
+* [Overview of assets](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Assets)
 * [Threat model of the build process](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-the-build-process)
 * [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages)
 
