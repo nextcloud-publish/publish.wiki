@@ -9,8 +9,6 @@ The following step-by-step formula describes the process of generating a new sta
 
 <enter demo-day graphic here>
 
-You can find an in-depth description of steps 1-3 here: https://github.com/nextcloud-publish/publish/wiki/How-it-works
-
 #### 1. Content generation
 This step happens inside Nextcloud Collectives. One or more people create a collective and add / edit / delete markdown pages and subpages. Over time a tree of markdown formated content is being produced.
 
@@ -33,6 +31,8 @@ An instance of publish-worker picks up the message from the queue and processes 
 
 #### 4. HTML delivery
 Everything is placed into a single folder that is bind-mounted from the host system into the worker and served by nginx at `<publish base URL>/<slug>/`. All status notification returned to Nextcloud collectives is being done by publish-worker service which has access to the internet and is also ablet to perform database operations.
+
+You can find an in-depth description of steps 1-3 here: https://github.com/nextcloud-publish/publish/wiki/How-it-works
 
 ### Project Structure
 The project is being resembled by several repos containing code and documentation for each of the services / components described above
