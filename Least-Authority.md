@@ -78,8 +78,8 @@ _This is a planned implementation_
 
 Probably the bigger problem: we are considering letting pages additionally be built within and served from inside Nextcloud, i.e. under the same origin as the Nextcloud instance (e.g. `https://cloud.codecodecode.org/…`). That removes the serving separation described above, and the build separation too if the pages are also built inside Nextcloud:
 
-* Serving: a published page and Nextcloud share one origin. A script that gets into a page (an `HTMLPurifier` bypass is still required) runs with the visitor's Nextcloud session and can act as that user, including admin functions if the visitor is an admin.
-* Building (only if the build runs inside Nextcloud): the build code runs with Nextcloud's own privileges (configuration with database credentials and secrets, data directory) instead of in an isolated worker container, so a bug there hits Nextcloud directly.
+* **Serving**: a published page and Nextcloud share one origin. A script that gets into a page (an `HTMLPurifier` bypass is still required) runs with the visitor's Nextcloud session and can act as that user, including admin functions if the visitor is an admin.
+* **Building** (only if the build runs inside Nextcloud): the build code runs with Nextcloud's own privileges (configuration with database credentials and secrets, data directory) instead of in an isolated worker container, so a bug there hits Nextcloud directly.
 
 Two questions decide what this setup looks like and which defences are available:
 
