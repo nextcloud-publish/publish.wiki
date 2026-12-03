@@ -1,6 +1,6 @@
 The project at scope extends the Nextcloud App "Collectives". Collectives lets Nextcloud users collect and manage shared knowledge in a markdown wiki. Our addition will enable users to easily generate static HTML out of a selectable set of collective (markdown) pages and have the static HTML be served under a partly custom URL.
 
-For that we've developed two services (symfony) and a library (vanilla PHP) helping to manage the lifecycle of CUD (Create, Update, Delete) operation for a given static site inside an external dockerized environment.
+For that we've developed two services (symfony) and a library (vanilla PHP) helping to manage the lifecycle of CUD (Create, Update, Delete) operation for a given static site inside an [external dockerized environment](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options).
 
 ### How it works
 The following step-by-step formula describes the process of generating a new static website from collective contents. You may find it useful to consult this flowchart during reading:
