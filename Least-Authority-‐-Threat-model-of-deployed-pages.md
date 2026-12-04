@@ -1,14 +1,14 @@
-## Deliver content under different (sub)domain
+## Deliver content under another origin
 _This is the current implementation, with [external building](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Architecture-options#external-building-publish-service)_
 
-The static HTML is served by a webserver on the same host the build runs on, under a sibling subdomain of the Nextcloud instance: build requests go to `https://publish.example.com`, pages are served under `https://publish.example.com/sites/<slug>`, and Nextcloud lives at `https://cloud.example.com`. These are different origins but the same site (`example.com`), which carries some risk.
+The static HTML is served by a webserver on the same host the build runs on, under a sibling subdomain of the Nextcloud instance: build requests go to `https://publish.example.com`, pages are served under `https://publish.example.com/sites/<slug>`, and Nextcloud lives at `https://cloud.example.com`. These are different origins but the same site: subdomains of one domain (`example.com`) count as one site. A script on a page of `publish.example.com` can set cookies for `example.com` that the browser sends to Nextcloud, and requests between the two count as same-site, so `SameSite` cookies don't protect Nextcloud.
 
 ### Mitigations
 
 * All Nextcloud cookies (session, remember-me and `__Host-` marker cookies) are scoped to `cloud.example.com`, so the browser never sends them to `publish.example.com` and scripts on published pages cannot read them.
 * JavaScript entering the rendered HTML is an edge case: an attacker would need to bypass `HTMLPurifier`, and attachments that browsers execute (`.js`, `.html`, `.svg`) are not published.
 * nginx sends `Content-Security-Policy: script-src 'self'` and `X-Content-Type-Options: nosniff`, so browsers refuse inline or foreign scripts and won't run attachments as scripts.
-* Recommends serving the sites on a domain that is not the same site as Nextcloud, for example `sites.example.org`, which removes the same-site risk.
+* [Deploy publish](https://github.com/nextcloud-publish/publish/wiki/Deploy-publish#4-configure-the-host-proxy) recommends serving the sites on another domain than Nextcloud, e.g. `publish.example.org` and not `publish.example.com` for `cloud.example.com`.
 * Publishing is off by default: an admin enables it per collective in the admin settings, so the admin decides which collectives to trust, and sets a quota for each.
 * The Collectives admin settings warn when the sites are served on the same site as Nextcloud, when a published page has no or a weak CSP, lacks `X-Content-Type-Options` or HSTS, or runs over `http`.
 
@@ -27,7 +27,7 @@ One question decides what this setup looks like and which mitigations are availa
 ### Mitigations
 
 * With serving through the PHP controller, Collectives sends a strict `Content-Security-Policy`, `X-Content-Type-Options: nosniff` and `X-Frame-Options` with every page, so the headers are set on managed instances too.
-* With serving through the proxy, a sample proxy configuration sets the same headers and serves the sites on a domain that is not the same site as Nextcloud.
+* With serving through the proxy, a sample proxy configuration sets the same headers and serves the sites on another domain than Nextcloud, not a subdomain of it.
 * Publishing is off by default: an admin enables it per collective in the admin settings, so the admin decides which collectives to trust, and sets a quota for each.
 * The Collectives admin settings warn when the sites are served on the same origin or the same site as Nextcloud, when a published page has no or a weak CSP, lacks `X-Content-Type-Options` or HSTS, or runs over `http`. On the same origin, the warning tells the admin to let only trusted people publish.
 

@@ -16,6 +16,8 @@ For the SSG (Static Site Generation) build process we wrote a vanilla PHP librar
 | One bigger Nextcloud | yes | external, one publish instance | proxy, another domain |
 | Several Nextcloud servers | yes | external, one publish instance for all (star) | proxy, another domain |
 
+Another domain means not a subdomain of Nextcloud's domain: `cloud.example.com` and `publish.example.com` count as the same site.
+
 
 ## How it works: external building
 
@@ -48,7 +50,7 @@ An instance of publish-worker picks up the message from the queue and processes 
 * rendering: league/commonmark turns each page into HTML with server-side code highlighting, and HTMLPurifier then strips anything unsafe (scripts, external or root-relative embeds) since raw HTML is allowed in the Markdown. JavaScript from authors should never reach the output: `<script>` tags, event-handler attributes (`onclick=…`) and `javascript:` links are removed by HTMLPurifier, and attachments that run as script in a browser (`.js`, `.html`, `.svg`) are not copied. The only JS on a published page is the library's own `theme.js` and `nav.js` (light/dark toggle, mobile menu). The library wraps each page in a theme layout (`wiki` or `topnav`) with navigation and writes it as `<slug>/index.html`.
 
 ### 4. HTML delivery
-The built static site is placed into a single folder that is bind-mounted from the host system into the worker and served by nginx at `<publish base URL>/<slug>/`. [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages#deliver-content-under-different-subdomain) covers the serving. All status notifications to Nextcloud Collectives are sent by publish-worker, which has access to the internet and is also able to perform database operations.
+The built static site is placed into a single folder that is bind-mounted from the host system into the worker and served by nginx at `<publish base URL>/<slug>/`. [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages#deliver-content-under-another-origin) covers the serving. All status notifications to Nextcloud Collectives are sent by publish-worker, which has access to the internet and is also able to perform database operations.
 
 You can find an in-depth description of steps 1-3 here: https://github.com/nextcloud-publish/publish/wiki/How-it-works
 
@@ -62,4 +64,4 @@ Steps 1 and 2 are the same as for external building, except that the background 
 The background job passes the selected pages directly to ssg-library, with the same theme and `render_options`. Preprocessing and rendering are the same as for external building, without the download and `tar`. The job runs inside Nextcloud, with Nextcloud's rights.
 
 ### 4. HTML delivery
-The built site is written to a folder in Nextcloud's data directory. Visitors reach it either through a PHP controller in Collectives, on the Nextcloud domain, or through the proxy, which the admin points at the folder, on the Nextcloud domain or another one. [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages#deliver-content-under-same-subdomain) covers the serving.
+The built site is written to a folder in Nextcloud's data directory. Visitors reach it either through a PHP controller in Collectives, on the Nextcloud domain, or through the proxy, which the admin points at the folder, on the Nextcloud domain or another domain, not a subdomain of it. [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages#deliver-content-under-same-subdomain) covers the serving.

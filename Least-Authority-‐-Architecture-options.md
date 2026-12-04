@@ -129,7 +129,8 @@ a. Out of the box: a PHP controller in Collectives reads the files and serves th
 `/apps/collectives/sites/<slug>/`. Nextcloud sends the response headers.
 
 b. Through the proxy: the admin points the proxy at the folder, on the Nextcloud domain or another
-one. This is faster, and another domain separates the sites from Nextcloud's origin. The response
+one. This is faster, and another domain than Nextcloud, not a subdomain of it, separates the sites
+from Nextcloud's site. The response
 headers depend on the admin's proxy configuration.
 
 - ssg-library and HTMLPurifier ([build threat model](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-the-build-process#inputs)) run in the Nextcloud process, with Nextcloud's rights: its
