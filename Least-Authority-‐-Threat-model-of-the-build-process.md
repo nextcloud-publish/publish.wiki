@@ -3,7 +3,7 @@
 This page lists each input of a build request, the risks while publish and publish-worker process
 it, and the measures in place. Assets at risk are described on the [Assets](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Assets) page.
 
-For CRUD action user input is collected and a tar archive, containing the content and later also css/template code, is collected and created and then a CRUD call send to the publish REST api. At the api validation is happening and a job enqued. A publish worker then downloads the tar, extracts it and renders and places the static site. Status is then reported back to the collective api.
+For each CRUD action, Collectives collects the user input, creates a tar archive with the content (and later also CSS and template code), and sends a CRUD call to the publish REST API. The API validates it and enqueues a job. A publish worker then downloads the archive, extracts it, renders the static site and places it. The status is then reported back to the Collectives API.
 
 ## Inputs
 
@@ -16,14 +16,15 @@ For CRUD action user input is collected and a tar archive, containing the conten
 | `callback_status_url` | Generated in the Collectives backend | publish-worker's `PATCH` | SSRF | publish allows only `http` and `https` URLs whose origin is listed in `NEXTCLOUD_ORIGINS` ([`validateUrl()`][controller], [publish#59](https://github.com/nextcloud-publish/publish/issues/59)) | – |
 | `render_options` | Generated in the Collectives backend | ssg-library's theme | Unexpected options | ssg-library accepts the key `theme` only, with the values `wiki` and `topnav` ([`parseRenderOptions()`][sitebuilder]) | – |
 | Archive (tar.gz) | Created in the Collectives backend | extracted to `builds/<build_id>/` | Path traversal, symlinks to files outside, decompression bomb, full disk | `tar -xzf` with GNU tar's defaults, which strip a leading `/` and skip members containing `..` ([`ArchiveExtractor`][extractor]); ssg-library skips symlinks and dotfiles, and copies attachments only with an allow-listed extension, no SVG or HTML ([`isPlainFile()`, `ATTACHMENT_EXTENSIONS`][sitebuilder]); the build directory is removed after the build | No limit on download size, extracted size or file count; `ArchiveExtractor` adds no checks of its own |
-| Markdown pages | Selected in the Collectives UI; title and content written by the collective's members; bundled in the archive | the HTML of the published pages | Stored XSS: script in a page runs for every visitor | CommonMark with raw HTML allowed and unsafe links refused, then HTMLPurifier: removes scripts, event handlers and `javascript:` URLs, blocks external resources, adds `rel="nofollow"` ([`MarkdownConverter`][converter]) | HTMLPurifier is the only filter in the build; the Content-Security-Policy for the published pages is planned in [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Threat-model-of-deployed-pages) |
+| Markdown pages | Selected in the Collectives UI; title and content written by the collective's members; bundled in the archive | the HTML of the published pages | Stored XSS: script in a page runs for every visitor | CommonMark with raw HTML allowed and unsafe links refused, then HTMLPurifier: removes scripts, event handlers and `javascript:` URLs, blocks external resources, adds `rel="nofollow"` ([`MarkdownConverter`][converter]) | HTMLPurifier is the only filter in the build; the Content-Security-Policy on the published pages is described in [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Threat-model-of-deployed-pages) |
 | User CSS, own templates (feature request) | User input, Collectives UI; bundled in the archive | the published pages | CSS can restyle or overlay a page and leak data through URLs; a template is code that runs in the build or in the browser | – | Needs a design before it is built |
 
 ## Where builds run
 
 publish-worker runs as an unprivileged user in its container ([Dockerfile][worker-dockerfile]).
 The same process runs `tar` and the renderer on users' content, holds `RABBITMQ_PASSWORD` and
-`POSTGRES_PASSWORD`, and can write every site in `sites/`.
+`POSTGRES_PASSWORD`, and can write every site in `sites/`. The
+[isolated architecture](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options#isolated-architecture) separates them.
 
 Code links point to `main`, and ssg-library to the `0.4.0` that publish-worker installs.
 
