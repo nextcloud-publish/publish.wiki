@@ -7,7 +7,8 @@
 * [Threat model of deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages)
 
 ### What do we want to discuss?
-* Authentication - How good is our [current authentication model](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options#authentication)?
+* Authentication
+  1. How good is our [current authentication model](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options#authentication)?
 
 * Hosting
   1. Can [delivery of deployed HTML](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages) in its current implementation considered to be safe (enough)?
