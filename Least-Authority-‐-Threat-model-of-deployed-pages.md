@@ -7,7 +7,9 @@ The static HTML is served by a webserver on the same host the build runs on, und
 
 * All Nextcloud cookies (session, remember-me and `__Host-` marker cookies) are scoped to `cloud.example.com`, so the browser never sends them to `publish.example.com` and scripts on published pages cannot read them.
 * JavaScript entering the rendered HTML is an edge case: an attacker would need to bypass `HTMLPurifier`, and attachments that browsers execute (`.js`, `.html`, `.svg`) are not published.
-* nginx sends `Content-Security-Policy: script-src 'self'` and `X-Content-Type-Options: nosniff`, so browsers refuse inline or foreign scripts and won't run attachments as scripts.
+* The [sample nginx config](https://github.com/nextcloud-publish/publish/wiki/Deploy-publish#4-configure-the-host-proxy) sends with every page a `Content-Security-Policy` with `script-src 'self'`, so browsers refuse inline scripts, event handlers, `javascript:` links and scripts from other origins, and `X-Content-Type-Options: nosniff`, so they won't run attachments as scripts.
+* It also sends HSTS, `X-Frame-Options`, `Referrer-Policy`, a `Permissions-Policy` that blocks camera, microphone and location, and `Cross-Origin-Opener-Policy: same-origin`, so a page opened from Nextcloud cannot reach the window that opened it.
+* It serves the sites only to `GET` and `HEAD`, follows no symlinks in `sites/` and hides the nginx version.
 * [Deploy publish](https://github.com/nextcloud-publish/publish/wiki/Deploy-publish#4-configure-the-host-proxy) recommends serving the sites on another domain than Nextcloud, e.g. `publish.example.org` and not `publish.example.com` for `cloud.example.com`.
 * Publishing is off by default: an admin enables it per collective in the admin settings, so the admin decides which collectives to trust, and sets a quota for each.
 * The Collectives admin settings warn when the sites are served on the same site as Nextcloud, when a published page has no or a weak CSP, lacks `X-Content-Type-Options` or HSTS, or runs over `http`.
