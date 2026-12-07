@@ -2,7 +2,7 @@
 
 | Asset | Type | Where it lives | Who holds it | Gives whoever has it |
 | --- | --- | --- | --- | --- |
-| `PUBLISH_API_TOKEN` | Secret | `.env`, publish's environment, the config of every connected Nextcloud server | publish, every connected Nextcloud server | Create, update and delete any site; make publish-worker download from and PATCH any URL on an origin listed in `NEXTCLOUD_ORIGINS` |
+| `PUBLISH_API_TOKEN` | Secret | `.env`, publish's environment, the config of every connected Nextcloud server | publish, every connected Nextcloud server | Create, update and delete any site; make publish-worker download from and PATCH any URL on an origin listed in `ALLOWED_NEXTCLOUD_ORIGINS` |
 | `content_download_url` | Secret | the request, the queued `BuildJob`, publish-worker's log (`Build started`) | Nextcloud, publish, publish-worker | Download the collective's pages before they are published |
 | `callback_status_url` | Secret | the request, the queued `BuildJob` | Nextcloud, publish, publish-worker | Report any status for the site to Nextcloud |
 | Nextcloud session token | Secret | the browser of a Nextcloud user who visits a published site | the visitor's browser | Act as that user in Nextcloud ([deployed pages](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Threat-model-of-deployed-pages#deliver-content-under-same-subdomain)) |

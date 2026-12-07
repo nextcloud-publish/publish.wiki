@@ -26,6 +26,6 @@ to provide a reasonably secure service.
 The project is made up of several repos containing code and documentation for each of the services / components described above
 
 * Our [feature branch](https://github.com/nextcloud/collectives/pull/2769) at [Nextcloud collectives](https://github.com/nextcloud/collectives)
-* [Publish API service](https://github.com/nextcloud-publish/publish) 
+* [Publish API service](https://github.com/nextcloud-publish/publish) ([API reference](https://nextcloud-publish.github.io/publish/))
 * [Publish worker service](https://github.com/nextcloud-publish/publish-worker)
-* [SSG library](https://github.com/nextcloud-publish/ssg-commonmark)
+* [SSG library](https://github.com/nextcloud-publish/ssg-library) ([security model](https://github.com/nextcloud-publish/ssg-library#security-model))
