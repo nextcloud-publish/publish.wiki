@@ -1,5 +1,5 @@
 ## Deliver content under another origin
-_This is the current implementation, with [external building](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Architecture-options#external-building-publish-service)_
+_This is the current implementation (with [external building](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Architecture-options#external-building-publish-service))_
 
 The static HTML is served by a webserver on the same host the build runs on, under a sibling subdomain of the Nextcloud instance: build requests go to `https://publish.example.com`, pages are served under `https://publish.example.com/sites/<slug>`, and Nextcloud lives at `https://cloud.example.com`. These are different origins but the same site: subdomains of one domain (`example.com`) count as one site. A script on a page of `publish.example.com` can set cookies for `example.com` that the browser sends to Nextcloud, and requests between the two count as same-site, so `SameSite` cookies don't protect Nextcloud.
 
@@ -17,7 +17,7 @@ The static HTML is served by a webserver on the same host the build runs on, und
 We want to discuss with you which attack paths remain here and how we can increase our mitigation measures.
 
 ## Deliver content under same (sub)domain
-_This is a planned implementation, with [internal building](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Architecture-options#internal-building-nextcloud-job-queuing)_
+_This is a planned implementation (with [internal building](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-‐-Architecture-options#internal-building-nextcloud-job-queuing))_
 
 Probably the bigger problem: we are adding an internal building option in Nextcloud. Static sites are then built within and served via Nextcloud, i.e. under the same origin as the Nextcloud instance (e.g. `https://cloud.example.com/…`). That removes both the build and the serving separation described above:
 
