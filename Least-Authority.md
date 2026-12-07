@@ -1,4 +1,5 @@
 ## Introduction
+The project at scope extends the Nextcloud App "Collectives". Collectives lets Nextcloud users collect and manage shared knowledge in a markdown wiki like e.g. Notion. Our addition will enable users to easily generate static HTML out of a selectable set of collective (markdown) pages and have the static HTML site served under a custom slug and in the future also subdomain.
 
 * [Introduction - Nextcloud Collectives + Publish Service in a nutshell](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Nextcloud-Collectives---Publish-in-a-Nutshell)
 * [Architecture - Isolation vs Simplicity](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options)
