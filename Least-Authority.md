@@ -18,7 +18,7 @@ The project at scope extends the Nextcloud App "Collectives". Collectives lets N
 ## Our goal with this consulting
 * **Finalize Architecture:** We need to finalize our architecture before our first release. Here we are in a difficult situation:
 Our admin target audience wants/needs a simple service which is maintainable and easy to understand.
-On the other side, we ask ourselves [how much isolation](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options#compared) we need during building html based on user input we don't know
+On the other side, we ask ourselves [how much isolation](https://github.com/nextcloud-publish/publish/wiki/Least-Authority-%E2%80%90-Architecture-options#compared) we need during building HTML based on user input we don't know
 to provide a reasonably secure service.
 * **Widen our Security Perspective**: Learn about dangers/problems we don't see yet from our dev perspective
 
